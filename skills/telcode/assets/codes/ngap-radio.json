@@ -1,0 +1,334 @@
+{
+  "family": "ngap-radio",
+  "title": "NGAP CauseRadioNetwork (radio network layer)",
+  "source": "3GPP TS 38.413 V19.4.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/38413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Unspecified",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unspecified)"
+    },
+    {
+      "code": 1,
+      "name": "TXnRELOCOverall expiry",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (txnrelocoverall-expiry)"
+    },
+    {
+      "code": 2,
+      "name": "Successful handover",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (successful-handover)"
+    },
+    {
+      "code": 3,
+      "name": "Release due to NG-RAN generated reason",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (release-due-to-ngran-generated-reason)"
+    },
+    {
+      "code": 4,
+      "name": "Release due to 5GC generated reason",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (release-due-to-5gc-generated-reason)"
+    },
+    {
+      "code": 5,
+      "name": "Handover cancelled",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (handover-cancelled)"
+    },
+    {
+      "code": 6,
+      "name": "Partial handover",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (partial-handover)"
+    },
+    {
+      "code": 7,
+      "name": "Handover failure in target 5GC/ NG-RAN node or target system",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ho-failure-in-target-5GC-ngran-node-or-target-system)"
+    },
+    {
+      "code": 8,
+      "name": "Handover target not allowed",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ho-target-not-allowed)"
+    },
+    {
+      "code": 9,
+      "name": "TNGRELOCoverall expiry",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (tngrelocoverall-expiry)"
+    },
+    {
+      "code": 10,
+      "name": "TNGRELOCprep expiry",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (tngrelocprep-expiry)"
+    },
+    {
+      "code": 11,
+      "name": "Cell not available",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (cell-not-available)"
+    },
+    {
+      "code": 12,
+      "name": "Unknown target ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unknown-targetID)"
+    },
+    {
+      "code": 13,
+      "name": "No radio resources available in target cell",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (no-radio-resources-available-in-target-cell)"
+    },
+    {
+      "code": 14,
+      "name": "Unknown local UE NGAP ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unknown-local-UE-NGAP-ID)"
+    },
+    {
+      "code": 15,
+      "name": "Inconsistent remote UE NGAP ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (inconsistent-remote-UE-NGAP-ID)"
+    },
+    {
+      "code": 16,
+      "name": "Handover desirable for radio reasons",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (handover-desirable-for-radio-reason)"
+    },
+    {
+      "code": 17,
+      "name": "Time critical handover",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (time-critical-handover)"
+    },
+    {
+      "code": 18,
+      "name": "Resource optimisation handover",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (resource-optimisation-handover)"
+    },
+    {
+      "code": 19,
+      "name": "Reduce load in serving cell",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (reduce-load-in-serving-cell)"
+    },
+    {
+      "code": 20,
+      "name": "User inactivity",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (user-inactivity)"
+    },
+    {
+      "code": 21,
+      "name": "Radio connection with UE lost",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (radio-connection-with-ue-lost)"
+    },
+    {
+      "code": 22,
+      "name": "Radio resources not available",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (radio-resources-not-available)"
+    },
+    {
+      "code": 23,
+      "name": "Invalid QoS combination",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (invalid-qos-combination)"
+    },
+    {
+      "code": 24,
+      "name": "Failure in the radio interface procedure",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (failure-in-radio-interface-procedure)"
+    },
+    {
+      "code": 25,
+      "name": "Interaction with other procedure",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (interaction-with-other-procedure)"
+    },
+    {
+      "code": 26,
+      "name": "Unknown PDU Session ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unknown-PDU-session-ID)"
+    },
+    {
+      "code": 27,
+      "name": "Unknown QoS Flow ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unkown-qos-flow-ID)"
+    },
+    {
+      "code": 28,
+      "name": "Multiple PDU Session ID instances",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (multiple-PDU-session-ID-instances)"
+    },
+    {
+      "code": 29,
+      "name": "Multiple QoS Flow ID instances",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (multiple-qos-flow-ID-instances)"
+    },
+    {
+      "code": 30,
+      "name": "Encryption and/or integrity protection algorithms not supported",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (encryption-and-or-integrity-protection-algorithms-not-supported)"
+    },
+    {
+      "code": 31,
+      "name": "NG intra-system handover triggered",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ng-intra-system-handover-triggered)"
+    },
+    {
+      "code": 32,
+      "name": "NG inter-system handover triggered",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ng-inter-system-handover-triggered)"
+    },
+    {
+      "code": 33,
+      "name": "Xn handover triggered",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (xn-handover-triggered)"
+    },
+    {
+      "code": 34,
+      "name": "Not supported 5QI value",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (not-supported-5QI-value)"
+    },
+    {
+      "code": 35,
+      "name": "UE context transfer",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ue-context-transfer)"
+    },
+    {
+      "code": 36,
+      "name": "IMS voice EPS fallback or RAT fallback triggered",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ims-voice-eps-fallback-or-rat-fallback-triggered)"
+    },
+    {
+      "code": 37,
+      "name": "UP integrity protection not possible",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (up-integrity-protection-not-possible)"
+    },
+    {
+      "code": 38,
+      "name": "UP confidentiality protection not possible",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (up-confidentiality-protection-not-possible)"
+    },
+    {
+      "code": 39,
+      "name": "Slice(s) not supported",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (slice-not-supported)"
+    },
+    {
+      "code": 40,
+      "name": "UE in RRC_INACTIVE state not reachable",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ue-in-rrc-inactive-state-not-reachable)"
+    },
+    {
+      "code": 41,
+      "name": "Redirection",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (redirection)"
+    },
+    {
+      "code": 42,
+      "name": "Resources not available for the slice(s)",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (resources-not-available-for-the-slice)"
+    },
+    {
+      "code": 43,
+      "name": "UE maximum integrity protected data rate reason",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (ue-max-integrity-protected-data-rate-reason)"
+    },
+    {
+      "code": 44,
+      "name": "Release due to CN-detected mobility",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (release-due-to-cn-detected-mobility)"
+    },
+    {
+      "code": 45,
+      "name": "N26 interface not available",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (n26-interface-not-available)"
+    },
+    {
+      "code": 46,
+      "name": "Release due to pre-emption",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (release-due-to-pre-emption)"
+    },
+    {
+      "code": 47,
+      "name": "Multiple Location Reporting Reference ID Instances",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (multiple-location-reporting-reference-ID-instances)"
+    },
+    {
+      "code": 48,
+      "name": "RSN not available for the UP",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (rsn-not-available-for-the-up)"
+    },
+    {
+      "code": 49,
+      "name": "NPN access denied",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (npn-access-denied)"
+    },
+    {
+      "code": 50,
+      "name": "CAG only access denied",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (cag-only-access-denied)"
+    },
+    {
+      "code": 51,
+      "name": "Insufficient UE Capabilities",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (insufficient-ue-capabilities)"
+    },
+    {
+      "code": 52,
+      "name": "RedCap UE not supported",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (redcap-ue-not-supported)"
+    },
+    {
+      "code": 53,
+      "name": "Unknown MBS Session ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unknown-MBS-Session-ID)"
+    },
+    {
+      "code": 54,
+      "name": "Indicated MBS Service Area Information not served by the gNB",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (indicated-MBS-session-area-information-not-served-by-the-gNB)"
+    },
+    {
+      "code": 55,
+      "name": "Inconsistent slice info for the session",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (inconsistent-slice-info-for-the-session)"
+    },
+    {
+      "code": 56,
+      "name": "Misaligned association for the multicast and unicast sessions or flows",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (misaligned-association-for-multicast-unicast)"
+    },
+    {
+      "code": 57,
+      "name": "eRedCap UE not supported",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (eredcap-ue-not-supported)"
+    },
+    {
+      "code": 58,
+      "name": "2Rx XR UE not supported",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (two-rx-xr-ue-not-supported)"
+    },
+    {
+      "code": 59,
+      "name": "Aerial UE flight information reporting initiation failure",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (aerial-ue-flight-information-reporting-initiation-failure)"
+    },
+    {
+      "code": 60,
+      "name": "Unknown RAN A-IoT Device NGAP ID",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unknown-RAN-AIoT-Device-NGAP-ID)"
+    },
+    {
+      "code": 61,
+      "name": "Requested A-IoT service area information not served by the gNB",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (requested-AIoT-service-area-information-not-served-by-the-gNB)"
+    },
+    {
+      "code": 62,
+      "name": "Unknown A-IoT Session",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (unknown-AIoT-session)"
+    },
+    {
+      "code": 63,
+      "name": "A-IoT device not reachable",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (aiot-device-not-reachable)"
+    },
+    {
+      "code": 64,
+      "name": "Multiple A-IoT Session instances",
+      "ref": "3GPP TS 38.413, CauseRadioNetwork (multiple-AIoT-session-ID-instances)"
+    }
+  ],
+  "ranges": []
+}

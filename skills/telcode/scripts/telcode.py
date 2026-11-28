@@ -2,8 +2,8 @@
 """telcode: offline lookup for mobile core signalling codes.
 
 Looks up Diameter Result-Code and 3GPP Experimental-Result-Code values, 5G and
-4G NAS causes (5GMM, 5GSM, EMM, ESM), 5G SBA ProblemDetails causes, GTPv2-C and
-PFCP causes, GSM MAP errors, SCCP return causes, Q.850 cause values and SIP
+4G NAS causes (5GMM, 5GSM, EMM, ESM), NGAP and S1AP RAN causes, 5G SBA
+ProblemDetails causes, GTPv2-C and PFCP causes, GSM MAP errors, SCCP return causes, Q.850 cause values and SIP
 response codes. Also splits IMSIs and decodes TBCD. Standard library only,
 Python 3.10+.
 """
@@ -28,6 +28,16 @@ TABLE_ORDER = (
     "5gsm-cause",
     "emm-cause",
     "esm-cause",
+    "ngap-radio",
+    "ngap-transport",
+    "ngap-nas",
+    "ngap-protocol",
+    "ngap-misc",
+    "s1ap-radio",
+    "s1ap-transport",
+    "s1ap-nas",
+    "s1ap-protocol",
+    "s1ap-misc",
     "gtpv2c-cause",
     "pfcp-cause",
     "sba-cause",
@@ -409,8 +419,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "-t",
         "--table",
-        help="only tables whose name starts with this: diameter, 5gmm, 5gsm, emm, esm, gtp, pfcp, sba, map, sccp, "
-        "q850, sip",
+        help="only tables whose name starts with this: diameter, 5gmm, 5gsm, emm, esm, ngap, s1ap, gtp, pfcp, "
+        "sba, map, sccp, q850, sip",
     )
     p.set_defaults(handler=cmd_code)
     p = sub.add_parser("search", parents=[common], help="find codes by name or specification")

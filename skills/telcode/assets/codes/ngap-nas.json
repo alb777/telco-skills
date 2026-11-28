@@ -1,0 +1,49 @@
+{
+  "family": "ngap-nas",
+  "title": "NGAP CauseNas (NAS)",
+  "source": "3GPP TS 38.413 V19.4.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/38413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Normal release",
+      "ref": "3GPP TS 38.413, CauseNas (normal-release)"
+    },
+    {
+      "code": 1,
+      "name": "Authentication failure",
+      "ref": "3GPP TS 38.413, CauseNas (authentication-failure)"
+    },
+    {
+      "code": 2,
+      "name": "Deregister",
+      "ref": "3GPP TS 38.413, CauseNas (deregister)"
+    },
+    {
+      "code": 3,
+      "name": "Unspecified",
+      "ref": "3GPP TS 38.413, CauseNas (unspecified)"
+    },
+    {
+      "code": 4,
+      "name": "UE not in PLMN serving area",
+      "ref": "3GPP TS 38.413, CauseNas (uE-not-in-PLMN-serving-area)"
+    },
+    {
+      "code": 5,
+      "name": "Mobile IAB not authorized",
+      "ref": "3GPP TS 38.413, CauseNas (mobile-IAB-not-authorized)"
+    },
+    {
+      "code": 6,
+      "name": "IAB not authorized",
+      "ref": "3GPP TS 38.413, CauseNas (iAB-not-authorized)"
+    },
+    {
+      "code": 7,
+      "name": "No A-IoT NAS response",
+      "ref": "3GPP TS 38.413, CauseNas (no-aiot-NAS-response)"
+    }
+  ],
+  "ranges": []
+}
