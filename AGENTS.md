@@ -26,12 +26,12 @@ Not run (they rewrite files or publish):
 
 1. `python3 tools/update_data.py`: downloads the sources and rewrites the JSON tables. Read the diff before committing.
 2. `python3 tools/record_demo.py`: needs `agg` and `claude` on PATH. `agg` is often missing; install it first.
-3. Release: bump `metadata.version` in SKILL.md, commit, `git push origin main`, then `gh run list --commit <sha>` until both CI jobs are green.
+3. Release: bump `metadata.version` in SKILL.md, commit on a branch, open a PR, `gh pr checks --watch`, then `gh pr merge --squash --delete-branch`.
 
 ## Conventions
 
 1. One-line conventional commits without scope: `feat: x`, `fix: x`, `docs: x`, `ci: x`, `chore: x`. No body, no AI attribution, no Co-Authored-By.
-2. Solo repo: commit straight to `main`, no PRs, no force-push.
+2. `main` is protected (required checks `test (3.10)` and `test (3.14)`, admins enforced), so a direct push is rejected: work goes on a branch and lands through a PR with `gh pr merge --squash --delete-branch`. After the squash, local `main` diverges from the branch commit, so `git reset --hard origin/main`. Never force-push.
 3. The version lives only in `metadata.version` in SKILL.md and is bumped inside the `feat:` commit that ships the feature. There are no git tags and no GitHub releases.
 4. A new table lands in one `feat:` commit: the JSON, its parser in `update_data.py` (or a hand-kept file), `TABLE_ORDER` in telcode.py, tests, SKILL.md (table picker, description, Not covered), README (usage, Data, Not covered) and the marketplace.json description and keywords.
 5. When the demo story changes, re-record the GIF in its own `docs:` commit.
