@@ -1,0 +1,234 @@
+{
+  "family": "s1ap-radio",
+  "title": "S1AP CauseRadioNetwork (radio network layer)",
+  "source": "3GPP TS 36.413 V19.2.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/36413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Unspecified",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (unspecified)"
+    },
+    {
+      "code": 1,
+      "name": "TX2RELOCOverall Expiry",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (tx2relocoverall-expiry)"
+    },
+    {
+      "code": 2,
+      "name": "Successful Handover",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (successful-handover)"
+    },
+    {
+      "code": 3,
+      "name": "Release due to E-UTRAN generated reason",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (release-due-to-eutran-generated-reason)"
+    },
+    {
+      "code": 4,
+      "name": "Handover Cancelled",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (handover-cancelled)"
+    },
+    {
+      "code": 5,
+      "name": "Partial Handover",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (partial-handover)"
+    },
+    {
+      "code": 6,
+      "name": "Handover Failure In Target EPC/eNB Or Target System",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (ho-failure-in-target-EPC-eNB-or-target-system)"
+    },
+    {
+      "code": 7,
+      "name": "Handover Target not allowed",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (ho-target-not-allowed)"
+    },
+    {
+      "code": 8,
+      "name": "TS1RELOCoverall Expiry",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (tS1relocoverall-expiry)"
+    },
+    {
+      "code": 9,
+      "name": "TS1RELOCprep Expiry",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (tS1relocprep-expiry)"
+    },
+    {
+      "code": 10,
+      "name": "Cell not available",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (cell-not-available)"
+    },
+    {
+      "code": 11,
+      "name": "Unknown Target ID",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (unknown-targetID)"
+    },
+    {
+      "code": 12,
+      "name": "No radio resources available in target cell",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (no-radio-resources-available-in-target-cell)"
+    },
+    {
+      "code": 13,
+      "name": "Unknown or already allocated MME UE S1AP ID",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (unknown-mme-ue-s1ap-id)"
+    },
+    {
+      "code": 14,
+      "name": "Unknown or already allocated eNB UE S1AP ID",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (unknown-enb-ue-s1ap-id)"
+    },
+    {
+      "code": 15,
+      "name": "Unknown or inconsistent pair of UE S1AP ID",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (unknown-pair-ue-s1ap-id)"
+    },
+    {
+      "code": 16,
+      "name": "Handover Desirable for Radio Reasons",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (handover-desirable-for-radio-reason)"
+    },
+    {
+      "code": 17,
+      "name": "Time Critical Handover",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (time-critical-handover)"
+    },
+    {
+      "code": 18,
+      "name": "Resource Optimisation Handover",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (resource-optimisation-handover)"
+    },
+    {
+      "code": 19,
+      "name": "Reduce Load in Serving Cell",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (reduce-load-in-serving-cell)"
+    },
+    {
+      "code": 20,
+      "name": "User Inactivity",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (user-inactivity)"
+    },
+    {
+      "code": 21,
+      "name": "Radio Connection With UE Lost",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (radio-connection-with-ue-lost)"
+    },
+    {
+      "code": 22,
+      "name": "Load Balancing TAU Required",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (load-balancing-tau-required)"
+    },
+    {
+      "code": 23,
+      "name": "CS Fallback triggered",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (cs-fallback-triggered)"
+    },
+    {
+      "code": 24,
+      "name": "UE Not Available for PS Service",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (ue-not-available-for-ps-service)"
+    },
+    {
+      "code": 25,
+      "name": "Radio resources not available",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (radio-resources-not-available)"
+    },
+    {
+      "code": 26,
+      "name": "Invalid QoS combination",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (failure-in-radio-interface-procedure)"
+    },
+    {
+      "code": 27,
+      "name": "Inter-RAT Redirection",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (invalid-qos-combination)"
+    },
+    {
+      "code": 28,
+      "name": "Failure in the Radio Interface Procedure",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (interrat-redirection)"
+    },
+    {
+      "code": 29,
+      "name": "Interaction with other procedure",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (interaction-with-other-procedure)"
+    },
+    {
+      "code": 30,
+      "name": "Unknown E-RAB ID",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (unknown-E-RAB-ID)"
+    },
+    {
+      "code": 31,
+      "name": "Multiple E-RAB ID Instances",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (multiple-E-RAB-ID-instances)"
+    },
+    {
+      "code": 32,
+      "name": "Encryption and/or integrity protection algorithms not supported",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (encryption-and-or-integrity-protection-algorithms-not-supported)"
+    },
+    {
+      "code": 33,
+      "name": "S1 Intra system Handover triggered",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (s1-intra-system-handover-triggered)"
+    },
+    {
+      "code": 34,
+      "name": "S1 Inter system Handover triggered",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (s1-inter-system-handover-triggered)"
+    },
+    {
+      "code": 35,
+      "name": "X2 Handover triggered",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (x2-handover-triggered)"
+    },
+    {
+      "code": 36,
+      "name": "Redirection towards 1xRTT",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (redirection-towards-1xRTT)"
+    },
+    {
+      "code": 37,
+      "name": "Not supported QCI Value",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (not-supported-QCI-value)"
+    },
+    {
+      "code": 38,
+      "name": "Invalid CSG Id",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (invalid-CSG-Id)"
+    },
+    {
+      "code": 39,
+      "name": "Release due to Pre-Emption",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (release-due-to-pre-emption)"
+    },
+    {
+      "code": 40,
+      "name": "N26 interface not available",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (n26-interface-not-available)"
+    },
+    {
+      "code": 41,
+      "name": "Insufficient UE Capabilities",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (insufficient-ue-capabilities)"
+    },
+    {
+      "code": 42,
+      "name": "Maximum bearer pre-emption rate exceeded",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (maximum-bearer-pre-emption-rate-exceeded)"
+    },
+    {
+      "code": 43,
+      "name": "UP integrity protection not possible",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (up-integrity-protection-not-possible)"
+    },
+    {
+      "code": 44,
+      "name": "Release due to discontinuous coverage",
+      "ref": "3GPP TS 36.413, CauseRadioNetwork (release-due-to-discontinuous-coverage)"
+    }
+  ],
+  "ranges": []
+}

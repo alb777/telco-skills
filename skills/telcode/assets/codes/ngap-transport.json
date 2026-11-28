@@ -1,0 +1,19 @@
+{
+  "family": "ngap-transport",
+  "title": "NGAP CauseTransport (transport layer)",
+  "source": "3GPP TS 38.413 V19.4.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/38413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Transport resource unavailable",
+      "ref": "3GPP TS 38.413, CauseTransport (transport-resource-unavailable)"
+    },
+    {
+      "code": 1,
+      "name": "Unspecified",
+      "ref": "3GPP TS 38.413, CauseTransport (unspecified)"
+    }
+  ],
+  "ranges": []
+}

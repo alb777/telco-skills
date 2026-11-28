@@ -1,0 +1,44 @@
+{
+  "family": "s1ap-protocol",
+  "title": "S1AP CauseProtocol (protocol)",
+  "source": "3GPP TS 36.413 V19.2.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/36413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Transfer Syntax Error",
+      "ref": "3GPP TS 36.413, CauseProtocol (transfer-syntax-error)"
+    },
+    {
+      "code": 1,
+      "name": "Abstract Syntax Error (Reject)",
+      "ref": "3GPP TS 36.413, CauseProtocol (abstract-syntax-error-reject)"
+    },
+    {
+      "code": 2,
+      "name": "Abstract Syntax Error (Ignore And Notify)",
+      "ref": "3GPP TS 36.413, CauseProtocol (abstract-syntax-error-ignore-and-notify)"
+    },
+    {
+      "code": 3,
+      "name": "Message Not Compatible With Receiver State",
+      "ref": "3GPP TS 36.413, CauseProtocol (message-not-compatible-with-receiver-state)"
+    },
+    {
+      "code": 4,
+      "name": "Semantic Error",
+      "ref": "3GPP TS 36.413, CauseProtocol (semantic-error)"
+    },
+    {
+      "code": 5,
+      "name": "Abstract Syntax Error (Falsely Constructed Message)",
+      "ref": "3GPP TS 36.413, CauseProtocol (abstract-syntax-error-falsely-constructed-message)"
+    },
+    {
+      "code": 6,
+      "name": "Unspecified",
+      "ref": "3GPP TS 36.413, CauseProtocol (unspecified)"
+    }
+  ],
+  "ranges": []
+}

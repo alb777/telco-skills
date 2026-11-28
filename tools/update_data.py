@@ -465,6 +465,74 @@ def sba_cause() -> None:
     )
 
 
+# RAN cause tables: NGAP (TS 38.413) and S1AP (TS 36.413) list a name and a meaning per value, while the
+# ASN.1 ENUMERATED assigns the numbers. 3GPP omits the explicit numbers, so the values are the order of
+# the names, extension additions included; that is also what Wireshark's generated dissector uses.
+RAN_CAUSES = (
+    ("radio", "RadioNetwork", "Radio Network Layer cause", "radio network layer"),
+    ("transport", "Transport", "Transport Layer cause", "transport layer"),
+    ("nas", "Nas", "NAS cause", "NAS"),
+    ("protocol", "Protocol", "Protocol cause", "protocol"),
+    ("misc", "Misc", "Miscellaneous cause", "miscellaneous"),
+)
+
+
+def asn1_enum(text: str, name: str) -> list[str]:
+    """Names of an ENUMERATED in order, extension additions included, without the explicit value syntax."""
+    match = re.search(rf"{name}\s*::=\s*ENUMERATED\s*\{{(.*?)\}}", text, re.S)
+    if not match:
+        raise SystemExit(f"{name}: ENUMERATED not found, the ASN.1 layout changed")
+    names = []
+    for item in match[1].split(","):
+        item = item.strip()
+        if not item or item == "...":
+            continue
+        names.append(re.sub(r"\(.*", "", item).strip())
+    return names
+
+
+def ran_cause(spec: str, prefix: str, title: str) -> None:
+    bodies, version = latest_3gpp_docs(spec)
+    text = "\n".join(text_of(p) for body in bodies for p in body.iter(f"{W_NS}p"))
+    for suffix, asn_name, caption, group_title in RAN_CAUSES:
+        names = asn1_enum(text, f"Cause{asn_name}")
+        rows = []
+        for body in bodies:
+            for element in body:
+                if element.tag == f"{W_NS}tbl":
+                    values = rows_of(element)
+                    if values and values[0] and values[0][0] == caption:
+                        rows = values[1:]
+                        break
+            if rows:
+                break
+        if not rows:
+            raise SystemExit(f"TS {spec}: table {caption!r} not found")
+        # The table and the ENUMERATED list the same values in the same order, so position is the number.
+        if len(rows) != len(names):
+            raise SystemExit(
+                f"TS {spec} Cause{asn_name}: {len(rows)} table rows but {len(names)} ASN.1 names, check the table"
+            )
+        codes = []
+        for code, (row, name) in enumerate(zip(rows, names, strict=True)):
+            if len(row) < 2 or not row[0]:
+                raise SystemExit(f"TS {spec} Cause{asn_name}: incomplete row {row!r}")
+            codes.append({"code": code, "name": row[0], "ref": f"3GPP TS {spec}, Cause{asn_name} ({name})"})
+        if len(codes) < 2:
+            raise SystemExit(f"TS {spec} Cause{asn_name}: expected at least two values, parsed {len(codes)}")
+        write_family(
+            f"{prefix}-{suffix}",
+            {
+                "family": f"{prefix}-{suffix}",
+                "title": f"{title} Cause{asn_name} ({group_title})",
+                "source": f"3GPP TS {spec} V{version}, clause 9.3.1.2",
+                "url": f"https://www.3gpp.org/dynareport/{spec.replace('.', '')}.htm",
+                "codes": codes,
+                "ranges": [],
+            },
+        )
+
+
 def main() -> int:
     CODES.mkdir(parents=True, exist_ok=True)
     diameter_result()
@@ -508,6 +576,8 @@ def main() -> int:
     response_cause("gtpv2c-cause", "GTPv2-C cause (S11, S4, S5/S8, S10)", "29.274", "Table 8.4-1")
     response_cause("pfcp-cause", "PFCP cause (N4, Sxa, Sxb, Sxc)", "29.244", "Table 8.2.1-1")
     sba_cause()
+    ran_cause("38.413", "ngap", "NGAP")
+    ran_cause("36.413", "s1ap", "S1AP")
     return 0
 
 

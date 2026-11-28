@@ -106,14 +106,17 @@ class Lookup(unittest.TestCase):
         self.assertIn("not found", err)
 
     def test_unknown_table_is_a_usage_error(self) -> None:
-        code, _, err = run("1", "-t", "ngap")
+        code, _, err = run("1", "-t", "radius")
         self.assertEqual(code, 2)
         self.assertIn("no table starts with", err)
 
     def test_nas_cause_collides_with_ss7_tables(self) -> None:
         _, out, _ = run("27", "--json")
         tables = {m["table"] for m in json.loads(out)["matches"]}
-        self.assertEqual(tables, {"5gmm-cause", "5gsm-cause", "esm-cause", "map-error", "q850-cause"})
+        self.assertEqual(
+            tables,
+            {"5gmm-cause", "5gsm-cause", "esm-cause", "ngap-radio", "s1ap-radio", "map-error", "q850-cause"},
+        )
 
     def test_emm_note_names_the_s6a_root_cause(self) -> None:
         _, out, _ = run("15", "-t", "emm", "--json")
@@ -182,6 +185,42 @@ class SbaCause(unittest.TestCase):
         self.assertTrue(matches)
         self.assertTrue(all(m["table"] == "sba-cause" and "29.518" in m["ref"] for m in matches))
         self.assertIn("Namf_Communication", " ".join(m["ref"] for m in matches))
+
+
+class RanCause(unittest.TestCase):
+    def test_ngap_radio_cause_by_value(self) -> None:
+        _, out, _ = run("21", "-t", "ngap", "--json")
+        match = json.loads(out)["matches"][0]
+        self.assertEqual(match["table"], "ngap-radio")
+        self.assertEqual(match["name"], "Radio connection with UE lost")
+        self.assertIn("radio-connection-with-ue-lost", match["ref"])
+
+    def test_s1ap_cause_by_value(self) -> None:
+        _, out, _ = run("11", "-t", "s1ap", "--json")
+        match = json.loads(out)["matches"][0]
+        self.assertEqual(match["table"], "s1ap-radio")
+        self.assertEqual(match["name"], "Unknown Target ID")
+
+    def test_extension_values_keep_their_number(self) -> None:
+        # NGAP CauseRadioNetwork has 65 values; the extension additions after the root values follow in order.
+        _, out, _ = run("64", "-t", "ngap-radio", "--json")
+        self.assertEqual(json.loads(out)["matches"][0]["name"], "Multiple A-IoT Session instances")
+        _, out, _ = run("44", "-t", "s1ap-radio", "--json")
+        self.assertEqual(json.loads(out)["matches"][0]["name"], "Release due to discontinuous coverage")
+
+    def test_same_value_in_every_ngap_group_is_ambiguous(self) -> None:
+        _, out, _ = run("0", "-t", "ngap", "--json")
+        result = json.loads(out)
+        self.assertTrue(result["ambiguous"])
+        self.assertEqual(
+            {m["table"] for m in result["matches"]},
+            {"ngap-radio", "ngap-transport", "ngap-nas", "ngap-protocol", "ngap-misc"},
+        )
+
+    def test_asn1_name_is_found_by_search(self) -> None:
+        _, out, _ = run("search", "ho target not allowed", "-t", "ngap", "--json")
+        matches = json.loads(out)["matches"]
+        self.assertEqual([(m["table"], m["code"]) for m in matches], [("ngap-radio", 8)])
 
 
 class Readme(unittest.TestCase):

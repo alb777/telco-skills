@@ -1,0 +1,39 @@
+{
+  "family": "ngap-misc",
+  "title": "NGAP CauseMisc (miscellaneous)",
+  "source": "3GPP TS 38.413 V19.4.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/38413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Control processing overload",
+      "ref": "3GPP TS 38.413, CauseMisc (control-processing-overload)"
+    },
+    {
+      "code": 1,
+      "name": "Not enough user plane processing resources",
+      "ref": "3GPP TS 38.413, CauseMisc (not-enough-user-plane-processing-resources)"
+    },
+    {
+      "code": 2,
+      "name": "Hardware failure",
+      "ref": "3GPP TS 38.413, CauseMisc (hardware-failure)"
+    },
+    {
+      "code": 3,
+      "name": "O&M intervention",
+      "ref": "3GPP TS 38.413, CauseMisc (om-intervention)"
+    },
+    {
+      "code": 4,
+      "name": "Unknown PLMN or SNPN",
+      "ref": "3GPP TS 38.413, CauseMisc (unknown-PLMN-or-SNPN)"
+    },
+    {
+      "code": 5,
+      "name": "Unspecified failure",
+      "ref": "3GPP TS 38.413, CauseMisc (unspecified)"
+    }
+  ],
+  "ranges": []
+}

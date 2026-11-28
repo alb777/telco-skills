@@ -6,7 +6,7 @@ Agent skills for mobile core signalling troubleshooting. Offline, no dependencie
 
 | Skill | What it does |
 |---|---|
-| [`telcode`](skills/telcode/SKILL.md) | Diameter, 5G/4G NAS, 5G SBA, GTPv2-C, PFCP, GSM MAP, SCCP, Q.850 and SIP code lookup, S6a to NAS reject mapping, IMSI split, TBCD decoding |
+| [`telcode`](skills/telcode/SKILL.md) | Diameter, 5G/4G NAS, NGAP, S1AP, 5G SBA, GTPv2-C, PFCP, GSM MAP, SCCP, Q.850 and SIP code lookup, S6a to NAS reject mapping, IMSI split, TBCD decoding |
 
 ## Why
 
@@ -83,6 +83,12 @@ NF_CONGESTION
 More than one entry defines NF_CONGESTION: the NF or service API that answered decides which one
 applies.
 
+$ telcode 21 --table ngap
+21
+  NGAP CauseRadioNetwork (radio network layer)
+    Radio connection with UE lost
+    ref: 3GPP TS 38.413, CauseRadioNetwork (radio-connection-with-ue-lost)
+
 $ telcode search absent
 Diameter Experimental-Result-Code (AVP 298), 3GPP, Vendor-Id 10415
    4201  DIAMETER_ERROR_ABSENT_USER  (3GPP TS 29.173)
@@ -119,6 +125,16 @@ $ telcode tbcd 62 02 11 32 54 76 98 f0
 | 5GSM cause | 46 | 3GPP TS 24.501 V20.1.0, table 9.11.4.2.1 |
 | EMM cause | 41 | 3GPP TS 24.301 V20.1.0, table 9.9.3.9.1 |
 | ESM cause | 47 | 3GPP TS 24.301 V20.1.0, table 9.9.4.4.1 |
+| NGAP radio network layer cause | 65 | 3GPP TS 38.413 V19.4.0, clause 9.3.1.2 |
+| NGAP transport layer cause | 2 | 3GPP TS 38.413 V19.4.0, clause 9.3.1.2 |
+| NGAP NAS cause | 8 | 3GPP TS 38.413 V19.4.0, clause 9.3.1.2 |
+| NGAP protocol cause | 7 | 3GPP TS 38.413 V19.4.0, clause 9.3.1.2 |
+| NGAP miscellaneous cause | 6 | 3GPP TS 38.413 V19.4.0, clause 9.3.1.2 |
+| S1AP radio network layer cause | 45 | 3GPP TS 36.413 V19.2.0, clause 9.3.1.2 |
+| S1AP transport layer cause | 2 | 3GPP TS 36.413 V19.2.0, clause 9.3.1.2 |
+| S1AP NAS cause | 7 | 3GPP TS 36.413 V19.2.0, clause 9.3.1.2 |
+| S1AP protocol cause | 7 | 3GPP TS 36.413 V19.2.0, clause 9.3.1.2 |
+| S1AP miscellaneous cause | 6 | 3GPP TS 36.413 V19.2.0, clause 9.3.1.2 |
 | GTPv2-C cause | 82 | 3GPP TS 29.274 V20.0.0, table 8.4-1 |
 | PFCP cause | 32 | 3GPP TS 29.244 V20.1.0, table 8.2.1-1 |
 | 5G SBA ProblemDetails cause | 215 | 3GPP TS 29.500 V20.0.0 and the application error tables of TS 29.502, 29.503, 29.504, 29.507, 29.509, 29.510, 29.512, 29.514, 29.518 and 29.531 (Release 20) |
@@ -127,9 +143,9 @@ $ telcode tbcd 62 02 11 32 54 76 98 f0
 | Q.850 cause | 72 | ITU-T Q.850 (10/2018) with Amendment 1 (04/2019) |
 | SIP response | 75 | IANA SIP Parameters registry |
 
-`tools/update_data.py` regenerates the IANA and 3GPP tables straight from the registries and the 3GPP spec archive. The two ITU-T tables are small, stable and only published as PDF, so they are maintained by hand. Names are kept as the sources spell them, typos included. The tables were cross-checked against Wireshark's dissectors when they were built. The notes on S6a errors and EMM causes follow the mapping in TS 29.272 Annex A, so a device side reject can be traced back to the HSS answer behind it. A 5G SBA cause name is only unique within one service API, so each SBA entry keeps the HTTP status and wording of the APIs that define it.
+`tools/update_data.py` regenerates the IANA and 3GPP tables straight from the registries and the 3GPP spec archive. The two ITU-T tables are small, stable and only published as PDF, so they are maintained by hand. Names are kept as the sources spell them, typos included. The tables were cross-checked against Wireshark's dissectors when they were built. NGAP and S1AP publish the cause names and meanings in a table and the numbers in the ASN.1 ENUMERATED, so those tables take the number from the order of the values, extension additions included, and each `ref` also carries the ASN.1 name Wireshark prints. The notes on S6a errors and EMM causes follow the mapping in TS 29.272 Annex A, so a device side reject can be traced back to the HSS answer behind it. A 5G SBA cause name is only unique within one service API, so each SBA entry keeps the HTTP status and wording of the APIs that define it.
 
-Not covered yet: SBA causes of NFs outside the specs above (NEF, CHF, SMSF and others), the OAuth 2.0 errors of Nnrf_AccessToken, NGAP and S1AP causes, GTPv1 causes, AVP codes, command codes and application ids, MAP operation codes, TCAP Reject problem codes, vendor specific Experimental-Result codes, and MCC/MNC to country or operator names.
+Not covered yet: SBA causes of NFs outside the specs above (NEF, CHF, SMSF and others), the OAuth 2.0 errors of Nnrf_AccessToken, NGAP and S1AP procedure codes and IE ids, GTPv1 causes, AVP codes, command codes and application ids, MAP operation codes, TCAP Reject problem codes, vendor specific Experimental-Result codes, and MCC/MNC to country or operator names.
 
 ## Development
 

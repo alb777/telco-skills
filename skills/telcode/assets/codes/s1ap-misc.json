@@ -1,0 +1,39 @@
+{
+  "family": "s1ap-misc",
+  "title": "S1AP CauseMisc (miscellaneous)",
+  "source": "3GPP TS 36.413 V19.2.0, clause 9.3.1.2",
+  "url": "https://www.3gpp.org/dynareport/36413.htm",
+  "codes": [
+    {
+      "code": 0,
+      "name": "Control Processing Overload",
+      "ref": "3GPP TS 36.413, CauseMisc (control-processing-overload)"
+    },
+    {
+      "code": 1,
+      "name": "Not Enough User Plane Processing Resources Available",
+      "ref": "3GPP TS 36.413, CauseMisc (not-enough-user-plane-processing-resources)"
+    },
+    {
+      "code": 2,
+      "name": "Hardware Failure",
+      "ref": "3GPP TS 36.413, CauseMisc (hardware-failure)"
+    },
+    {
+      "code": 3,
+      "name": "O&M Intervention",
+      "ref": "3GPP TS 36.413, CauseMisc (om-intervention)"
+    },
+    {
+      "code": 4,
+      "name": "Unspecified Failure",
+      "ref": "3GPP TS 36.413, CauseMisc (unspecified)"
+    },
+    {
+      "code": 5,
+      "name": "Unknown PLMN",
+      "ref": "3GPP TS 36.413, CauseMisc (unknown-PLMN)"
+    }
+  ],
+  "ranges": []
+}

@@ -1,9 +1,9 @@
 ---
 name: telcode
-description: Offline lookup of mobile core signalling codes with spec references. Covers Diameter Result-Code and 3GPP Experimental-Result-Code (S6a/S6d, Cx, Sh, Gx, Rx, SWx, S13 and more), 5G and 4G NAS causes (5GMM, 5GSM, EMM, ESM), 5G SBA ProblemDetails causes (AMF, SMF, UDM, UDR, AUSF, PCF, NRF, NSSF, SCP, SEPP), GTPv2-C and PFCP causes, GSM MAP error codes, SCCP return causes, ITU-T Q.850 cause values and SIP response codes, plus the official S6a to NAS reject mapping. Also splits IMSIs into MCC/MNC/MSIN and decodes TBCD octets from traces. Use when the user pastes a Diameter, NAS (attach, registration, PDN or PDU session reject), 5G SBI (HTTP/2 ProblemDetails), GTP, PFCP, SS7/SIGTRAN (MAP, TCAP, SCCP), ISUP or SIP error code, cause value, log line or pcap excerpt and asks what it means or what to check, including IoT devices (LTE-M, NB-IoT) that fail to attach or register, or needs an IMSI or TBCD-encoded number decoded.
+description: Offline lookup of mobile core and RAN signalling codes with spec references. Covers Diameter Result-Code and 3GPP Experimental-Result-Code (S6a/S6d, Cx, Sh, Gx, Rx, SWx, S13 and more), 5G and 4G NAS causes (5GMM, 5GSM, EMM, ESM), NGAP and S1AP causes (radio network, transport, NAS, protocol, miscellaneous), 5G SBA ProblemDetails causes (AMF, SMF, UDM, UDR, AUSF, PCF, NRF, NSSF, SCP, SEPP), GTPv2-C and PFCP causes, GSM MAP error codes, SCCP return causes, ITU-T Q.850 cause values and SIP response codes, plus the S6a to NAS reject mapping. Also splits IMSIs and decodes TBCD octets from traces. Use when the user pastes a Diameter, NAS (attach, registration, PDN or PDU session reject), NGAP or S1AP Cause IE, 5G SBI (HTTP/2 ProblemDetails), GTP, PFCP, SS7/SIGTRAN (MAP, TCAP, SCCP), ISUP or SIP error code, cause value, log line or pcap excerpt and asks what it means or what to check, including IoT devices (LTE-M, NB-IoT) that fail to attach or register, or needs an IMSI or TBCD-encoded number decoded.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # telcode
@@ -39,6 +39,8 @@ The same number means different things in different tables. Work out where the n
 | 5G NAS PDU session reject (5GSM cause IE) | `5gsm-cause` |
 | 4G NAS Attach, TAU or Service reject, Detach (EMM cause IE) | `emm-cause` |
 | 4G NAS PDN connectivity or bearer reject (ESM cause IE) | `esm-cause` |
+| NGAP `Cause` IE on N2 signalling (NG-RAN trace, N2 handover, PDU session failure) | `ngap-radio`, `ngap-transport`, `ngap-nas`, `ngap-protocol` or `ngap-misc`, or `--table ngap` for all five |
+| S1AP `Cause` IE on S1 signalling (E-UTRAN trace, S1 handover, E-RAB failure) | `s1ap-radio`, `s1ap-transport`, `s1ap-nas`, `s1ap-protocol` or `s1ap-misc`, or `--table s1ap` for all five |
 | GTPv2-C Cause IE on S11, S4, S5/S8 or S10 | `gtpv2c-cause` |
 | PFCP Cause IE on N4 or Sxa/Sxb/Sxc | `pfcp-cause` |
 | `cause` in the ProblemDetails body of a 5G SBI (HTTP/2) error response | `sba-cause` |
@@ -58,8 +60,9 @@ If the context does not say, run without `--table`, show every match and say whi
 5. Failures in the CER/CEA exchange (3010, 4003, 5010, 5017) are peer configuration problems: compare Origin-Host, Origin-Realm, application ids and security settings on both peers. The transport connection closes right after the CEA.
 6. For an IMSI, never assume the MNC length: the IMSI does not encode it. Show both splits, or ask, unless the user gave it.
 7. TBCD (TS 29.002) is how MAP, GTP and the Diameter MSISDN AVP carry IMSI, MSISDN and similar numbers: two digits per octet, low nibble first, `f` as filler. Decode with `tbcd` instead of by hand. SCCP global title digits use the same nibble order, but an odd/even indicator replaces the `f`: when it says odd, drop the trailing `0`.
-8. A 5G SBA cause means what the NF and service API that sent it say, so match the entry's `ref` to the API in the request path (`/nudm-sdm/`, `/namf-comm/`) and check that the HTTP status agrees. TS 29.500 entries marked `SCP or SEPP` come from the proxy in the path, not from the target NF. For 400 errors such as MANDATORY_IE_INCORRECT, `invalidParams` in the ProblemDetails names the offending IE. An `error` field such as `invalid_client` in an Nnrf_AccessToken answer is an OAuth 2.0 error (RFC 6749), not a ProblemDetails cause.
+8. An NGAP or S1AP cause is a group and a value: `radioNetwork`, `transport`, `nas`, `protocol` or `miscellaneous`. The same number means different things in each group, so look up with `--table ngap` or `--table s1ap` to see every group and use the one the message carries. The `ref` also has the ASN.1 name Wireshark prints (`radio-connection-with-ue-lost`), which is what a pcap shows.
+9. A 5G SBA cause means what the NF and service API that sent it say, so match the entry's `ref` to the API in the request path (`/nudm-sdm/`, `/namf-comm/`) and check that the HTTP status agrees. TS 29.500 entries marked `SCP or SEPP` come from the proxy in the path, not from the target NF. For 400 errors such as MANDATORY_IE_INCORRECT, `invalidParams` in the ProblemDetails names the offending IE. An `error` field such as `invalid_client` in an Nnrf_AccessToken answer is an OAuth 2.0 error (RFC 6749), not a ProblemDetails cause.
 
 ## Not covered
 
-5G SBA causes of NFs not listed by `tables` (for example NEF, CHF, SMSF), the OAuth 2.0 errors of Nnrf_AccessToken, NGAP and S1AP causes, GTPv1 causes, AVP codes, Diameter command codes and application ids, MAP operation codes, TCAP Reject problem codes, vendor specific Experimental-Result codes, and MCC/MNC to country or operator names. Say that the tool does not cover them instead of answering from memory as if it did.
+5G SBA causes of NFs not listed by `tables` (for example NEF, CHF, SMSF), the OAuth 2.0 errors of Nnrf_AccessToken, NGAP and S1AP procedure codes and IE ids (only the causes), GTPv1 causes, AVP codes, Diameter command codes and application ids, MAP operation codes, TCAP Reject problem codes, vendor specific Experimental-Result codes, and MCC/MNC to country or operator names. Say that the tool does not cover them instead of answering from memory as if it did.
